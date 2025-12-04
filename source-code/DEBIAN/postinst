@@ -1,0 +1,48 @@
+#!/bin/bash
+set -e
+
+echo "Configuring CasaOS runit services..."
+
+# Create necessary directories
+mkdir -p /var/run/casaos
+mkdir -p /var/log/casaos
+mkdir -p /var/lib/casaos
+
+# Enable services by linking to /var/service (or /service on some systems)
+SERVICE_DIR="/var/service"
+if [ ! -d "$SERVICE_DIR" ]; then
+    SERVICE_DIR="/service"
+fi
+
+if [ -d "$SERVICE_DIR" ]; then
+    # Create symlinks in correct dependency order
+    ln -sf /etc/sv/casaos-message-bus "$SERVICE_DIR/"
+    sleep 1
+    ln -sf /etc/sv/casaos-gateway "$SERVICE_DIR/"
+    sleep 1
+    ln -sf /etc/sv/casaos-user-service "$SERVICE_DIR/"
+    sleep 1
+    ln -sf /etc/sv/casaos-local-storage "$SERVICE_DIR/"
+    sleep 1
+    ln -sf /etc/sv/casaos-app-management "$SERVICE_DIR/"
+    sleep 1
+    ln -sf /etc/sv/casaos-casaos "$SERVICE_DIR/"
+    
+    echo "CasaOS services enabled and starting..."
+    echo "Services will start automatically with dependency management"
+else
+    echo "Warning: Service directory not found. You may need to manually enable services."
+    echo "Run: ln -s /etc/sv/casaos-* /var/service/ (or /service/)"
+fi
+
+echo ""
+echo "CasaOS installation complete!"
+echo "Access the web interface at: http://localhost:80"
+echo ""
+echo "Manage services with:"
+echo "  sv status casaos-*           - Check service status"
+echo "  sv restart casaos-message-bus - Restart a service"
+echo "  sv down casaos-*             - Stop services"
+echo "  sv up casaos-*               - Start services"
+
+exit 0

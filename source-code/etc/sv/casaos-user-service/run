@@ -1,0 +1,5 @@
+#!/bin/sh
+exec 2>&1
+sv check casaos-gateway || exit 1
+mkdir -p /var/run/casaos
+exec /usr/bin/casaos-user-service

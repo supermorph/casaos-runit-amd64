@@ -1,0 +1,13 @@
+Package: casaos-runit
+Version: 0.4.15
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: CasaOS Team <support@casaos.io>
+Description: CasaOS - A simple, easy-to-use home cloud system (runit version)
+ CasaOS is a community-based open source software focused on delivering simple
+ home cloud experience around the Docker ecosystem. This package contains the
+ CasaOS server and all microservices, ported to use runit init system.
+ .
+ This version is designed for Void Linux and other runit-based systems.
+Depends: docker.io | docker-ce, runit

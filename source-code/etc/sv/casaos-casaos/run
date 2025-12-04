@@ -1,0 +1,5 @@
+#!/bin/sh
+exec 2>&1
+sv check casaos-app-management || exit 1
+mkdir -p /var/run/casaos
+exec /usr/bin/casaos -c /etc/casaos/casaos.conf
